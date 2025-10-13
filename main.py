@@ -13,6 +13,8 @@ import pandas as pd
 import uuid
 import threading
 import datetime
+from fastapi.middleware.cors import CORSMiddleware
+
 
 # -----------------------
 # CONFIG
@@ -37,6 +39,16 @@ CHAT_HISTORY_FILE = os.path.join(DB_PATH, "chat_history.xlsx")
 # APP INIT
 # -----------------------
 app = FastAPI(title="Document Q&A Chatbot")
+
+# Enable CORS for frontend access
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.mount("/ui", StaticFiles(directory="ui"), name="ui")
 
 @app.get("/")
